@@ -28,7 +28,7 @@ np.set_printoptions(linewidth=400, suppress=True)
 
 
 # Finite volume shock function
-def run_simulation(grp: h5py, _sim_variables: namedtuple):
+def core_run(grp: h5py, _sim_variables: namedtuple):
     # Initialise the discrete solution array with primitive variables <w> and convert them to conservative variables
     grid = constructors.initialise(_sim_variables, convert=True)
 
@@ -76,7 +76,7 @@ def run_simulation(grp: h5py, _sim_variables: namedtuple):
 ##############################################################################
 
 # Main script; includes handlers and core execution of simulation code
-def main() -> None:
+def run() -> None:
     # Save the HDF5 file (with seed) to store the temporary data
     file_name = f"{CURRENT_DIR}/.tempShockData_{SEED}.hdf5"
     noprint, debug = False, False
@@ -142,7 +142,7 @@ def main() -> None:
                 lap, now = perf_counter(), datetime.now().strftime('%Y-%m-%d %H:%M:%S')
                 if not noprint:
                     generic.print_output(now, SEED, _sim_variables)
-                run_simulation(grp, _sim_variables)
+                core_run(grp, _sim_variables)
                 elapsed = perf_counter() - lap
                 grp.attrs['elapsed'] = elapsed
                 if not noprint:
@@ -191,4 +191,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    run()
